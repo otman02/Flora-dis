@@ -9,6 +9,7 @@ async function plante() {
   recherche(plantes);
   trier(plantes);
   ajouter(plantes);
+  suprimerplanet(plantes)
 
   console.log(plantes);
 }
@@ -20,7 +21,7 @@ const plantes_continer = document.getElementById("plantes_continer");
 function affichagedepalntes(plantes) {
   plantes_continer.innerHTML = "";
   plantes.forEach((plante) => {
-    plantes_continer.innerHTML += `<article class="flex flex-col overflow-hidden   border-2 gap-5 rounded-xl  bg-white " data-id="${plante.id}">
+    plantes_continer.innerHTML += `<article class="flex flex-col overflow-hidden   border-2 gap-5 rounded-xl  bg-white " >
                     <img src=${plante.image} alt="menthe"  class="h-48 w-full object-cover">
                     <div class="flex justify-between items-center px-4"><h1 class="text-2xl font-bold ">${plante.name}</h1><i class="fa-solid fa-circle ${plante.quantity <= 5 ? "text-red-600" : "text-white"} text-3xl"></i></div>
                    <div class="flex justify-between items-center px-4"> <h1  class="text-xl font-bold " >${plante.category}</h1> <p class="font-bold">${plante.scientificName} </p></div>
@@ -28,7 +29,7 @@ function affichagedepalntes(plantes) {
 
                     <div class="flex justify-around pb-4">
                         <button class="w-20 h-10 bg-[#4E8F6F] rounded-md font-bold">modifier</button>
-                        <button class="w-20 h-10 bg-[#B94A48] rounded-md font-bold">suprimer</button>
+                        <button class="w-20 h-10 bg-[#B94A48] rounded-md font-bold suprimer " data-id="${plante.id}">suprimer</button>
                     </div>
                    </article>`;
   });
@@ -215,4 +216,27 @@ function ajouter(plantes) {
 
     formafichage.classList.add("hidden");
   });
+}
+
+
+
+
+function suprimerplanet(plantes){
+
+
+  plantes_continer.addEventListener("click",event=>{
+
+      let planetsuprimer=event.target.closest(".suprimer")
+
+      let ID = planetsuprimer.dataset.id
+
+      let index = plantes.findIndex(plante=>plante.id===ID)
+
+      plantes.splice(index,1)
+
+      affichagedepalntes(plantes)
+
+
+  })
+
 }
