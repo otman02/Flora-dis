@@ -44,24 +44,49 @@ function Referencecalcule(plantes) {
 
   const referencevalue = document.createElement("h1");
 
+    const referencetext= document.createElement("p")
+
+    referencetext.classList="font-bold text-xl text-green-700"
+    referencetext.textContent="Nombre total de références:"
+
+
+
+  
+
   referencevalue.classList = "font-bold text-2xl text-green-700";
   referencevalue.textContent = `${somme} références`;
-  reference.appendChild(referencevalue);
+  reference.append(referencetext,referencevalue);
 }
 
 function quantiteprixcalcule(plantes) {
   let result = plantes.reduce((acc, plante) => acc + plante.quantity, 0);
   const quantitevlaue = document.createElement("h1");
 
+  const quantitetext=document.createElement("p")
+  quantitetext.classList="font-bold text-xl text-green-700"
+  quantitetext.textContent="Quantité en stock:"
+
+
+
+   
+
   quantitevlaue.classList = "font-bold text-2xl text-green-700";
   quantitevlaue.textContent = `${result} plante`;
-  quantite.appendChild(quantitevlaue);
+  quantite.append(quantitetext,quantitevlaue);
 
   const capitalvalue = document.createElement("h1");
 
+  const capitaltext=document.createElement("p")
+  capitaltext.classList="font-bold text-xl text-green-700"
+  capitaltext.textContent="Valeur financière totale:"
+
+
+
+ 
+
   capitalvalue.classList = "font-bold text-2xl text-green-700";
   capitalvalue.textContent = `${result * plantes.length} DH`;
-  capital.appendChild(capitalvalue);
+  capital.append(capitaltext,capitalvalue);
 }
 
 const filtrerslecter = document.getElementById("filtrer");
@@ -235,6 +260,11 @@ function suprimerplanet(plantes){
       plantes.splice(index,1)
 
       affichagedepalntes(plantes)
+      reference.innerHTML=""
+      quantite.innerHTML=""
+      capital.innerHTML=""
+      quantiteprixcalcule(plantes)
+      Referencecalcule(plantes)
 
 
   })
