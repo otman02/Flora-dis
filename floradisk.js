@@ -50,9 +50,6 @@ function Referencecalcule(plantes) {
     referencetext.textContent="Nombre total de références:"
 
 
-
-  
-
   referencevalue.classList = "font-bold text-2xl text-green-700";
   referencevalue.textContent = `${somme} références`;
   reference.append(referencetext,referencevalue);
@@ -67,9 +64,6 @@ function quantiteprixcalcule(plantes) {
   quantitetext.textContent="Quantité en stock:"
 
 
-
-   
-
   quantitevlaue.classList = "font-bold text-2xl text-green-700";
   quantitevlaue.textContent = `${result} plante`;
   quantite.append(quantitetext,quantitevlaue);
@@ -80,9 +74,6 @@ function quantiteprixcalcule(plantes) {
   capitaltext.classList="font-bold text-xl text-green-700"
   capitaltext.textContent="Valeur financière totale:"
 
-
-
- 
 
   capitalvalue.classList = "font-bold text-2xl text-green-700";
   capitalvalue.textContent = `${result * plantes.length} DH`;
@@ -205,15 +196,8 @@ function validation(form) {
     form.expo.value = "";
     alert("exposition invalide");
   }
-
-  if (validatertext.test(form.watering.value)) {
-  } else {
-    valid = false;
-    form.watering.value = "";
-    alert("watering invalide");
-  }
-
-  return valid;
+return valid;
+  
 }
 
 function ajouter(plantes) {
@@ -250,14 +234,9 @@ function ajouter(plantes) {
   });
 }
 
-
-
 let modifierplant=document.getElementById("modifierplant")
 
-
-
 function suprimermodifierplanet(plantes){
-
 
   plantes_continer.addEventListener("click",event=>{
     let Target= event.target
@@ -274,18 +253,16 @@ function suprimermodifierplanet(plantes){
 
         modification(Target,plantes)
       }
-
-      
-
-
-  })
-
-}
+    })
+ 
+  }
 
 
 function suprimer(Target,plantes){
 
   let ID = Target.closest(".suprimer").dataset.id
+
+  if (!confirm("Êtes-vous sûr de vouloir supprimer ?")){return}
 
       let index = plantes.findIndex(plante=>plante.id===ID)
 
@@ -298,16 +275,7 @@ function suprimer(Target,plantes){
       quantiteprixcalcule(plantes)
       Referencecalcule(plantes)
  
-
-  
-}
-
-
-
-
-
-
-
+     }
 
 function modification(Target,plantes){
 
@@ -351,15 +319,101 @@ function modification(Target,plantes){
       quantiteprixcalcule(plantes)
       Referencecalcule(plantes)
 
-
-
       })
 
+}   
+///////////////////////////meteo
+const input_ville=document.getElementById("ville")
+
+
+input_ville.addEventListener("input",event=>{
+
+  let input=input_ville.value
+
+  fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${input}`)
+  .then(resolve=>resolve.json())
+  .then(data=>{
       
+    console.log(data.results[0])
+
+    let laltitudes=data.results[0].latitude
+    let longitudes=data.results[0].longitude
+
+    meteo(laltitudes,longitudes)
+  })
+    .catch(err=>{console.log(err)})   
+
+})
+
+
+ function meteo(laltitudes,longitudes){
+
+  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${laltitudes}&longitude=${longitudes}&hourly=temperature_2m&current=temperature_2m,wind_speed_10m,rain`)
+  .then(resolve=>resolve.json())
+  .then(data=>{
+    let statu=data.current
+  console.log(statu)
+    const tempertaeur=document.getElementById("temperateur")
+    const wind =document.getElementById("wind")
+    const rain= document.getElementById("rain")
+    const missage=document.getElementById("missage")
+
+      tempertaeur.innerText=`${statu.temperature_2m}°`
+
+      const icon=document.createElement("i")
+      icon.classList="fa-solid fa-wind"
+      wind.innerText=`${statu.wind_speed_10m} km/h`
+      wind.appendChild(icon)
+
+        const icon2=document.createElement("i")
+        icon2.classList="fa-solid fa-cloud-rain"
+        rain.innerText=`${statu.rain}mm`
+        rain.appendChild(icon2)
+
+       
+
+         if(statu.wind_speed_10m>40){
+
+          missage.innerText="Vent fort ; soyez prudents à l'extérieur."
+
+        }
+
+        else if(statu.temperature_2m>25){
+          missage.innerText="Il fait chaud ; buvez de l'eau et restez à l'ombre."
+        }
+
+        else if (statu.rain==0){
+
+          missage.innerText="Pas de pluie aujourd'hui, le ciel est dégagé."
+
+        }
+
+
+  })
+
+
+ }
+
+
+
+
+
+
+
+
+
+
+
+
+
  
 
 
-}
+
+
+
+
+
 
 
 

@@ -70,23 +70,22 @@
             class="p-4 gap-4 sm:col-span-2 xl:col-span-1 bg-[#DDE8D5] rounded-md flex flex-col"
           >
             <h1 class="font-bold text-xl">le méteo dans les villes :</h1>
-            <input type="text" class="w-full h-10 border rounded-xl bg-white" />
+            <input type="text" class="w-full h-10 border rounded-xl bg-white"  id="ville" />
 
-            <h2 class="text-2xl text-center">rabat</h2>
+           
 
             <div class="flex flex-wrap justify-between gap-3">
-              <h1 class="text-3xl font-bold">45°</h1>
-              <h1 class="font-bold text-2xl">
-                <i class="fa-solid fa-wind"></i>19 km/h
+              <h1 class="text-3xl font-bold" id="temperateur"></h1>
+              <h1 class="font-bold text-2xl gap-3" id="wind">
+               
               </h1>
-              <h1 class="font-bold text-2xl">
-                <i class="fa-solid fa-cloud-rain"></i> 20mm
+              <h1 class="font-bold text-2xl" id="rain">
+               
               </h1>
             </div>
 
-            <p class="h-20 border rounded-md">
-              Restez chez vous, s'il vous plaît ; il y a une forte vague de
-              chaleur.
+            <p class="h-20 border rounded-md flex justify-center items-center" id="missage">
+             
             </p>
           </div>
         </div>
@@ -165,7 +164,7 @@
       
         />
         <div class="flex flex-col gap-4 sm:flex-row sm:justify-between"></div>
-        <label for="objectif">nom sientifique</label>
+        <label for="nomsientifique">nom sientifique</label>
         <input
           type="text"
           name="nomsientifique"
@@ -174,7 +173,7 @@
           placeholder="qu'il est le nom sientifique"
        
         />
-        <label for="discription"> le prix </label>
+        <label for="prix"> le prix </label>
         <input
           type="text"
           name="prix"
@@ -184,7 +183,7 @@
           placeholder="prix"
         />
 
-        <label for="exposition"> l'exposition</label>
+        <label for="expo"> l'exposition</label>
         <input
           type="text"
           name="expo"
@@ -194,17 +193,15 @@
          
         />
 
-        <label for="exposition"> watering</label>
-        <input
-          type="text"
-          name="watering"
-          id="watering"
-          class="border rounded-xl h-15 w-full px-3"
-          placeholder="entre watering"
-        
-        />
+        <label for="watering"> watering</label>
+        <select name="watering" id="watering" class="border rounded-xl h-15 w-full px-3">
+          <option value=""selected disabled>choisire</option>
+          <option value="Fréquent">Fréquent</option>
+          <option value="Faible">Faible</option>
+          <option value="Modéré">Modéré</option>
+        </select>
 
-        <label for="exposition"> quantite</label>
+        <label for="quantite_input"> quantite</label>
         <input
           type="text"
           name="quantite"
@@ -224,7 +221,7 @@
         
         />
 
-        <label for="categorie">choisire une categorie</label>
+        <label for="input_categorie">choisire une categorie</label>
         <select
           name="input_categorie"
           id="input_categorie"
