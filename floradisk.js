@@ -9,7 +9,7 @@ async function plante() {
   recherche(plantes);
   trier(plantes);
   ajouter(plantes);
-  suprimerplanet(plantes)
+  suprimermodifierplanet(plantes)
 
   console.log(plantes);
 }
@@ -28,7 +28,7 @@ function affichagedepalntes(plantes) {
                    <div class="flex justify-between items-center px-4"><h2 class="font-bold text-3xl ">${plante.quantity} unite</h2> <p class="font-bold">${plante.price} DH</p></div> 
 
                     <div class="flex justify-around pb-4">
-                        <button class="w-20 h-10 bg-[#4E8F6F] rounded-md font-bold">modifier</button>
+                        <button class="w-20 h-10 bg-[#4E8F6F] rounded-md font-bold modifier " data-id="${plante.id}" >modifier</button>
                         <button class="w-20 h-10 bg-[#B94A48] rounded-md font-bold suprimer " data-id="${plante.id}">suprimer</button>
                     </div>
                    </article>`;
@@ -103,6 +103,7 @@ function filtrage(plantes) {
 
     plantes_continer.innerHTML = "";
     affichagedepalntes(result);
+    trier(result)
 
     if (result.length == 0) {
       plantes_continer.innerHTML = "";
@@ -238,6 +239,12 @@ function ajouter(plantes) {
     console.log(plantes);
     affichagedepalntes(plantes);
     form.reset();
+    
+      reference.innerHTML=""
+      quantite.innerHTML=""
+      capital.innerHTML=""
+      quantiteprixcalcule(plantes)
+      Referencecalcule(plantes)
 
     formafichage.classList.add("hidden");
   });
@@ -245,15 +252,40 @@ function ajouter(plantes) {
 
 
 
+let modifierplant=document.getElementById("modifierplant")
 
-function suprimerplanet(plantes){
+
+
+function suprimermodifierplanet(plantes){
 
 
   plantes_continer.addEventListener("click",event=>{
+    let Target= event.target
 
-      let planetsuprimer=event.target.closest(".suprimer")
+      if(Target.closest(".suprimer")){
 
-      let ID = planetsuprimer.dataset.id
+        suprimer(Target,plantes)
+      }
+
+      else if (Target.closest(".modifier")){
+
+       modifierplant.classList.remove("hidden")
+       button_ajouter.classList.add("hidden")
+
+        modification(Target,plantes)
+      }
+
+      
+
+
+  })
+
+}
+
+
+function suprimer(Target,plantes){
+
+  let ID = Target.closest(".suprimer").dataset.id
 
       let index = plantes.findIndex(plante=>plante.id===ID)
 
@@ -265,8 +297,74 @@ function suprimerplanet(plantes){
       capital.innerHTML=""
       quantiteprixcalcule(plantes)
       Referencecalcule(plantes)
+ 
+
+  
+}
 
 
-  })
+
+
+
+
+
+
+function modification(Target,plantes){
+
+   let ID = Target.closest(".modifier").dataset.id
+
+    let plant = plantes.find(plante=>plante.id===ID)
+
+   formafichage.classList.remove("hidden");
+
+      form.nom.value=plant.name
+      form.nomsientifique.value=plant.scientificName
+      form.input_categorie.value=plant.category
+      form.expo.value=plant.exposition
+      form.watering.value=plant.watering
+      form.quantite.value=plant.quantity
+      form.prix.value=plant.price
+      form.image.value=plant.image
+
+
+      modifierplant.addEventListener("click",event=>{
+
+        event.preventDefault()
+        if (!validation(form)){return}
+
+      plant.name=form.nom.value
+      plant.scientificName=form.nomsientifique.value
+      plant.category=form.input_categorie.value
+      plant.exposition=form.expo.value
+      plant.watering=form.watering.value
+      plant.quantity=Number(form.quantite.value)
+      plant.price=Number(form.prix.value)
+      plant.image=form.image.value
+        
+       formafichage.classList.add("hidden");
+
+      
+      affichagedepalntes(plantes)
+      reference.innerHTML=""
+      quantite.innerHTML=""
+      capital.innerHTML=""
+      quantiteprixcalcule(plantes)
+      Referencecalcule(plantes)
+
+
+
+      })
+
+      
+ 
+
 
 }
+
+
+
+
+
+    
+
+
