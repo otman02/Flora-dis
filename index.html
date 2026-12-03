@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
@@ -51,19 +52,35 @@
             class="min-h-30 p-4 text-center bg-white flex flex-col gap-7 justify-center items-center rounded-xl border border-[#4F8F6F]"
             id="reference"
           >
+
+
+          <div class="flex flex-col hidden w-70 h-20 font-bold text-xl  justify-center items-center text-green-400 " 
+
+                id="nothingstatrefrence"><i class="fa-solid fa-file-excel text-3xl"></i><p class="">nothing found</p></div>
+
             
           </div>
           <div
             class="min-h-30 p-4 text-center bg-white flex flex-col gap-7 justify-center items-center rounded-xl border border-[#4F8F6F]"
             id="quantite"
           >
+
+            <div class="flex flex-col hidden w-70 h-20 font-bold text-xl  justify-center items-center text-green-400 " 
+
+                id="nothingstatquantite"><i class="fa-solid fa-file-excel text-3xl"></i><p class="">nothing found</p></div>
+
            
           </div>
           <div
             class="min-h-30 p-4 text-center bg-white flex flex-col gap-7 justify-center items-center rounded-xl border border-[#4F8F6F]"
             id="capital"
           >
-           
+
+             <div class="flex flex-col hidden w-70 h-20 font-bold text-xl  justify-center items-center text-green-400 " 
+
+                id="nothingstatcapita"><i class="fa-solid fa-file-excel text-3xl"></i><p class="">nothing found</p></div> 
+
+
           </div>
 
           <div
@@ -72,19 +89,23 @@
             <h1 class="font-bold text-xl">le méteo dans les villes :</h1>
             <input type="text" class="w-full h-10 border rounded-xl bg-white"  id="ville" />
 
-           
+           <p class="flex justify-center items-center bg-red-500 hidden h-10 rounded-md font-bold" id="error"></p>
 
-            <div class="flex flex-wrap justify-between gap-3">
-              <h1 class="text-3xl font-bold" id="temperateur"></h1>
-              <h1 class="font-bold text-2xl gap-3" id="wind">
-               
+            <div class="flex flex-wrap gap-10 justify-center items-center hidden " id="meteo_info">
+
+              <h1 class="text-3xl font-bold" id="temperateur">TT</h1>
+
+              <h1 class="font-bold text-2xl flex justify-center items-center gap-3" id="wind">
+               WW
               </h1>
-              <h1 class="font-bold text-2xl" id="rain">
-               
+
+              <h1 class="font-bold text-2xl flex justify-center items-center gap-3" id="rain">
+               RR
               </h1>
+               <p class="h-20  rounded-md flex justify-center items-center text-2xl" id="missage">mm</p>
             </div>
 
-            <p class="h-20 border rounded-md flex justify-center items-center" id="missage">
+            
              
             </p>
           </div>
@@ -140,7 +161,15 @@
           id="plantes_continer"
         >
          
+
         </ul>
+
+
+        <div class="flex flex-col hidden w-490 h-100 font-bold text-4xl  justify-center items-center " 
+
+         id="nothing"><i class="fa-solid fa-file-excel text-9xl"></i><p class="">nothing found</p></div>
+
+
       </section>
     </main>
 
@@ -163,7 +192,8 @@
           class="border rounded-xl h-15 w-full px-3"
       
         />
-        <div class="flex flex-col gap-4 sm:flex-row sm:justify-between"></div>
+        <p></p>
+
         <label for="nomsientifique">nom sientifique</label>
         <input
           type="text"
@@ -257,5 +287,9 @@
     </div>
 
     <script src="floradisk.js"></script>
+    <script src="fitrer_trier_recherch_statistique.js"></script>
+    <script src="ajouter.js"></script>
+    <script src="suprimermodifier.js"></script>
+    <script src="meteo.js"></script>
   </body>
 </html>
