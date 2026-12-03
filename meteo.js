@@ -1,13 +1,18 @@
 const input_ville=document.getElementById("ville")
 
    let error=document.getElementById("error")
-   let  meteo_info=document.getElementById("meteo_info")
+
+
+      let laltitude=     JSON.parse(localStorage.getItem("laltitudes"));
+      let longitude=     JSON.parse(localStorage.getItem("longitudes"));
+
+  
 
 input_ville.addEventListener("input",event=>{
 
   let input=input_ville.value
 
-  if (input===""){meteo_info.classList.add("hidden")}
+  if (input===""){error.classList.add("hidden")}
 
   fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${input}`)
   .then(resolve=>resolve.json())
@@ -17,12 +22,24 @@ input_ville.addEventListener("input",event=>{
 
     let laltitudes=data.results[0].latitude
     let longitudes=data.results[0].longitude
+
+     let laltitude=     JSON.parse(localStorage.getItem("laltitudes"));
+      let longitude=     JSON.parse(localStorage.getItem("longitudes"));
+
+    localStorage.setItem("laltitudes", JSON.stringify(laltitudes));
+    localStorage.setItem("longitudes", JSON.stringify(longitudes));
+
+     
+
+    
     error.classList.add("hidden")
+
+
 
    
      
 
-    meteo(laltitudes,longitudes)
+    meteo(laltitude,longitude)
   })
     .catch(err=>{
         
@@ -33,16 +50,20 @@ input_ville.addEventListener("input",event=>{
         error.classList.add("hidden")
 
         }
-        meteo_info.classList.add("hidden")
+       
 
     })   
 
 })
 
 
- function meteo(laltitudes,longitudes){
 
-  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${laltitudes}&longitude=${longitudes}&hourly=temperature_2m&current=temperature_2m,wind_speed_10m,rain`)
+
+ function  meteo(laltitude,longitude){
+
+
+
+  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${laltitude}&longitude=${longitude}&hourly=temperature_2m&current=temperature_2m,wind_speed_10m,rain`)
   .then(resolve=>resolve.json())
   .then(data=>{
     let statu=data.current
@@ -101,3 +122,7 @@ input_ville.addEventListener("input",event=>{
 
 
  }
+
+
+  meteo(laltitude,longitude)
+

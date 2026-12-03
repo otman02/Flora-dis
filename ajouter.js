@@ -21,11 +21,13 @@ const form = document.forms["form-ajoute"];
 
 function validation(form) {
   let valid = true;
-  let validatertext = /^[A-Za-zÀ-ÿ]+(?:[ '-][A-Za-zÀ-ÿ]+){0,3}$/;
-  let validaternumber = /^[1-9]+([.,][1-9]+)?$/;
+  let validatertext = /^\p{L}+(?:[ '’-]\p{L}+)*$/u;
+  let validaternumber = /^(?:0|[1-9]\d*)(?:[.,]\d{1,2})?$/;
+  let validquntite=/^(?:0|[1-9]\d*)$/;
 
   if (validatertext.test(form.nom.value)) {
   } else {
+    
     valid = false;
     form.nom.value = "";
     alert("nom invalide");
@@ -43,7 +45,7 @@ function validation(form) {
     alert("prix invalide");
   }
 
-  if (validaternumber.test(form.quantite.value)) {
+  if (validquntite.test(form.quantite.value)) {
   } else {
     valid = false;
     form.quantite.value = "";
@@ -98,3 +100,6 @@ function ajouter(plantes) {
     });
   });
 }
+
+
+
