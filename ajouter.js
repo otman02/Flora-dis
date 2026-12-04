@@ -66,6 +66,13 @@ function ajouter(plantes) {
     if (!validation(form)) {
       return;
     }
+    let photo;
+    if (form.image.value===""){
+      photo="https://images.pexels.com/photos/16997489/pexels-photo-16997489.jpeg?_gl=1*1mno1oz*_ga*NjcxMjE1MTgzLjE3OTQ0MDk1Njg.*_ga_8JE65Q40S6*czE3OTY0MDA2ODMkbzYkZzEkdDE3OTY0MDA5MTckajU5JGwwJGgw"
+    }
+    else{
+      photo=form.image.value
+    }
 
     let newobject = {
       id: "plt-" + Date.now(),
@@ -76,9 +83,9 @@ function ajouter(plantes) {
       watering: form.watering.value,
       quantity: Number(form.quantite.value),
       price: Number(form.prix.value),
-      image: form.image.value,
+      image: photo
     };
-    plantes.push(newobject);
+    plantes.unshift(newobject);
      localStorage.setItem("plantes", JSON.stringify(plantes));
     affichagedepalntes(plantes);
     form.reset();
