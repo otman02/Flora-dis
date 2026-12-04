@@ -32,6 +32,7 @@ input_ville.addEventListener("input",event=>{
 
      
     error.classList.add("hidden")
+    
 
 
     meteo(laltitude,longitude)
@@ -41,6 +42,7 @@ input_ville.addEventListener("input",event=>{
      
         error.innerText="Cette ville n’est pas disponible."
         error.classList.remove("hidden")
+       
         if(input===""){
         error.classList.add("hidden")
 
@@ -75,6 +77,8 @@ input_ville.addEventListener("input",event=>{
         icon2.classList="fa-solid fa-cloud-rain"
         rain.innerText=`${statu.rain}mm`
         rain.appendChild(icon2)
+
+        
 
        
 
