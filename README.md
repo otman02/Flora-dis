@@ -33,19 +33,6 @@ Tout est sauvegardé dans le `localStorage` du navigateur, donc les modification
 
 
 
-## Lancer le projet
-
-1. Récupérer le projet :
-   
-   git clone https://github.com/otman02/nom-du-depot.git
-   
-2. L'ouvrir avec un serveur local; live server de vs code 
-3. Ouvrir la page dans le navigateur 
-
-pour le travail de tailwind ,sweet alert et api ;il faut de conexssion de internet 
-
-
-
 ## Le projet a été développé par
 
 Otman Hannoun, apprenant à youcode youssofia .
