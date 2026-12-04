@@ -46,8 +46,10 @@
       <section class="flex flex-col gap-10" id="tablue_de_bord">
         <h1 class="font-bold text-3xl">Tablue de bord :</h1>
         <div
-          class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 xl:grid-cols-4"
-        >
+          class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 xl:grid-cols-4"  >
+
+          
+
           <div
             class="min-h-30 p-4 text-center bg-white flex flex-col gap-7 justify-center items-center rounded-xl border border-[#4F8F6F]"
             id="reference"
@@ -84,7 +86,7 @@
           </div>
 
           <div
-            class="p-4 gap-4 sm:col-span-2 xl:col-span-1 bg-[#DDE8D5] rounded-md flex flex-col"
+            class="p-4 gap-4 sm:col-span-2 xl:col-span-1 bg-[#DDE8D5] rounded-md flex flex-col" id="wether"
           >
             <h1 class="font-bold text-xl">le méteo dans les villes :</h1>
             <input type="text" class="w-full h-10 border rounded-xl bg-white"  id="ville" />
@@ -107,9 +109,10 @@
 
             
              
-            </p>
+            
           </div>
         </div>
+      
 
         <button class="w-full sm:w-50 h-10 rounded-md bg-[#D9825B]" id="ajoute">
           ajouter une plante +
@@ -214,17 +217,17 @@
         />
 
         <label for="expo"> l'exposition</label>
-        <input
-          type="text"
-          name="expo"
-          id="expo"
-          class="border rounded-xl h-15 w-full px-3"
-          placeholder="entre  l'exposition"
-         
-        />
+        <select name="expo" id="expo" class="border rounded-xl h-15 w-full px-3 bg-green-100">
+
+          <option value="" selected disabled>choisire</option>
+          <option value="Plein soleil">Plein soleil</option>
+          <option value="Lumière indirecte">Lumière indirecte</option>
+          <option value="Mi-ombre">Mi-ombre</option>
+          <option value="Ombre">Ombre</option>
+        </select>
 
         <label for="watering"> watering</label>
-        <select name="watering" id="watering" class="border rounded-xl h-15 w-full px-3">
+        <select name="watering" id="watering" class="border rounded-xl h-15 w-full px-3 bg-green-100">
           <option value=""selected disabled>choisire</option>
           <option value="Fréquent">Fréquent</option>
           <option value="Faible">Faible</option>
@@ -255,7 +258,7 @@
         <select
           name="input_categorie"
           id="input_categorie"
-          class="border rounded-xl h-15 w-full px-3"
+          class="border rounded-xl h-15 w-full px-3 bg-green-100"
         >
           <option value="" selected disabled>entre categorie</option>
           <option value="Plante d'intérieur">Plante d'intérieur</option>
@@ -273,12 +276,12 @@
             annuler
           </button>
           
-          <button class="w-20 h-10 bg-yellow-500 rounded-md font-bold modifier  hidden"   id="modifierplant">modifier</button>
+          <button class="w-20 h-10 bg-yellow-500 rounded-md font-bold modifier  hidden"   id="modifierplant" type="button">modifier</button>
 
           <button
             class="bg-black text-white px-4 h-10 rounded-xl"
             id="button-ajouter"
-            type="submit"
+            type="button"
           >
             ajoute plant
           </button>

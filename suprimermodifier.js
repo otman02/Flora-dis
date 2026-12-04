@@ -34,7 +34,9 @@ function suprimer(Target, plantes) {
 
     let index = plantes.findIndex((plante) => plante.id === ID);
 
-    plantes.splice(index, 1);
+      plantes.splice(index, 1);
+      localStorage.setItem("plantes", JSON.stringify(plantes));
+
 
     affichagedepalntes(plantes);
     reference.innerHTML = "";
@@ -48,6 +50,7 @@ function suprimer(Target, plantes) {
       icon: "success",
     });
   });
+
 }
 
 function modification(Target, plantes) {
@@ -66,7 +69,7 @@ function modification(Target, plantes) {
   form.prix.value = plant.price;
   form.image.value = plant.image;
 
-  modifierplant.addEventListener("click", (event) => {
+  modifierplant.onclick= (event) => {
     event.preventDefault();
     if (!validation(form)) {
       return;
@@ -80,6 +83,8 @@ function modification(Target, plantes) {
     plant.quantity = Number(form.quantite.value);
     plant.price = Number(form.prix.value);
     plant.image = form.image.value;
+
+    localStorage.setItem("plantes", JSON.stringify(plantes));
 
     formafichage.classList.add("hidden");
 
@@ -95,5 +100,7 @@ function modification(Target, plantes) {
       title: "la plant a été modifier.",
       icon: "success",
     });
-  });
+  };
+
+  
 }

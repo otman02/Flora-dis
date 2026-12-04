@@ -1,37 +1,53 @@
 const plantes_continer = document.getElementById("plantes_continer");
 
-const nothing=document.getElementById("nothing")
+const nothing = document.getElementById("nothing");
+
+const stateis = document.getElementById("stateis");
+
+function spinner() {
+  plantes_continer.innerHTML = `<div class="col-span-full flex justify-center items-center py-20" >
+      <div class="w-12 h-12 border-4 border-gray-300 border-t-[#4F8F6F] rounded-full animate-spin"></div>
+    </div>
+  `;
+}
+
+let plantees;
 
 async function plante() {
+  spinner();
+  await new Promise((resolve) => setTimeout(resolve, 400));
 
-try{
-    const data = await fetch("./plantes.json");
-  let plantesobject = await data.json();
-  let plantes = plantesobject.plants;
-  affichagedepalntes(plantes);
-  Referencecalcule(plantes);
-  quantiteprixcalcule(plantes);
-  filtrage(plantes);
-  recherche(plantes);
-  trier(plantes);
-  ajouter(plantes);
-  suprimermodifierplanet(plantes)
+  try {
+    let plantes = JSON.parse(localStorage.getItem("plantes"));
+    if (!plantes) {
+      const data = await fetch("./plantes.json");
+      let plantesobject = await data.json();
+      plantes = plantesobject.plants;
+      localStorage.setItem("plantes", JSON.stringify(plantes));
+    }
 
-  console.log(plantes);
-}catch(err){
+    affichagedepalntes(plantes);
+    Referencecalcule(plantes);
+    quantiteprixcalcule(plantes);
+    filtrage(plantes);
+    recherche(plantes);
+    trier(plantes);
+    ajouter(plantes);
+    suprimermodifierplanet(plantes);
 
-     nothing.classList.remove("hidden")
-    const nothingstatrefrence=document.getElementById("nothingstatrefrence")
-    nothingstatrefrence.classList.remove("hidden")
-    const nothingstatquantite=document.getElementById("nothingstatquantite")
-    nothingstatquantite.classList.remove("hidden")
-    const nothingstatcapita=document.getElementById("nothingstatcapita")
-    nothingstatcapita.classList.remove("hidden")
+    console.log(plantes);
+  } catch (err) {
+    nothing.classList.remove("hidden");
 
+    const nothingstatrefrence = document.getElementById("nothingstatrefrence");
+    nothingstatrefrence.classList.remove("hidden");
+    const nothingstatquantite = document.getElementById("nothingstatquantite");
+    nothingstatquantite.classList.remove("hidden");
+    const nothingstatcapita = document.getElementById("nothingstatcapita");
+    nothingstatcapita.classList.remove("hidden");
+  }
 }
-
-}
-  plante();
+plante();
 
 function affichagedepalntes(plantes) {
   plantes_continer.innerHTML = "";
@@ -49,41 +65,3 @@ function affichagedepalntes(plantes) {
                    </article>`;
   });
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-    
-
-

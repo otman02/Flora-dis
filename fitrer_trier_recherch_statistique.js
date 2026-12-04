@@ -4,6 +4,7 @@ const capital = document.getElementById("capital");
 
 // reference clacule
 
+
 function Referencecalcule(plantes) {
   let somme = plantes.reduce((acc) => acc + 1, 0);
 
@@ -17,6 +18,8 @@ function Referencecalcule(plantes) {
   referencevalue.classList = "font-bold text-2xl text-green-700";
   referencevalue.textContent = `${somme} références`;
   reference.append(referencetext, referencevalue);
+  
+  
 }
 
 //prix et quantite calcule
@@ -24,6 +27,7 @@ function Referencecalcule(plantes) {
 function quantiteprixcalcule(plantes) {
   let result = plantes.reduce((acc, plante) => acc + plante.quantity, 0);
   const quantitevlaue = document.createElement("h1");
+  console.log(result)
 
   const quantitetext = document.createElement("p");
   quantitetext.classList = "font-bold text-xl text-green-700";
@@ -33,6 +37,8 @@ function quantiteprixcalcule(plantes) {
   quantitevlaue.textContent = `${result} plante`;
   quantite.append(quantitetext, quantitevlaue);
 
+  let price=plantes.reduce((acc, plante) => acc + plante.quantity*plante.price, 0);
+
   const capitalvalue = document.createElement("h1");
 
   const capitaltext = document.createElement("p");
@@ -40,8 +46,10 @@ function quantiteprixcalcule(plantes) {
   capitaltext.textContent = "Valeur financière totale:";
 
   capitalvalue.classList = "font-bold text-2xl text-green-700";
-  capitalvalue.textContent = `${result * plantes.length} DH`;
+  capitalvalue.textContent = `${price} DH`;
   capital.append(capitaltext, capitalvalue);
+
+ 
 }
 
 // filtrage
@@ -67,6 +75,7 @@ function filtrage(plantes) {
       affichagedepalntes(plantes);
     }
   });
+ 
 }
 
 //recherche

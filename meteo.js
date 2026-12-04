@@ -18,7 +18,7 @@ input_ville.addEventListener("input",event=>{
   .then(resolve=>resolve.json())
   .then(data=>{
       
-    console.log(data.results[0])
+   
 
     let laltitudes=data.results[0].latitude
     let longitudes=data.results[0].longitude
@@ -29,15 +29,10 @@ input_ville.addEventListener("input",event=>{
     localStorage.setItem("laltitudes", JSON.stringify(laltitudes));
     localStorage.setItem("longitudes", JSON.stringify(longitudes));
 
-     
 
-    
+     
     error.classList.add("hidden")
 
-
-
-   
-     
 
     meteo(laltitude,longitude)
   })
@@ -49,32 +44,25 @@ input_ville.addEventListener("input",event=>{
         if(input===""){
         error.classList.add("hidden")
 
-        }
-       
-
-    })   
-
-})
-
-
-
+  }
+}) 
+  })
 
  function  meteo(laltitude,longitude){
-
-
-
+ 
   fetch(`https://api.open-meteo.com/v1/forecast?latitude=${laltitude}&longitude=${longitude}&hourly=temperature_2m&current=temperature_2m,wind_speed_10m,rain`)
+
+
   .then(resolve=>resolve.json())
   .then(data=>{
+        
     let statu=data.current
-  console.log(statu)
+  
     const tempertaeur=document.getElementById("temperateur")
     const wind =document.getElementById("wind")
     const rain= document.getElementById("rain")
     const missage=document.getElementById("missage")
    
-
-    
 
       tempertaeur.innerText=`${statu.temperature_2m}°`
 
@@ -112,13 +100,13 @@ input_ville.addEventListener("input",event=>{
 
         }
 
-        meteo_info.classList.remove("hidden")
+       
 
       
 
 
   })
-  .catch(err=>{console.log("not found")})
+  .catch(err=>{console.log("not found", err)})
 
 
  }

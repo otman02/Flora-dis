@@ -21,18 +21,20 @@ const form = document.forms["form-ajoute"];
 
 function validation(form) {
   let valid = true;
-  let validatertext = /^\p{L}+(?:[ '’-]\p{L}+)*$/u;
-  let validaternumber = /^(?:0|[1-9]\d*)(?:[.,]\d{1,2})?$/;
-  let validquntite=/^(?:0|[1-9]\d*)$/;
+  let validatertname = /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’\- ]{1,59}$/
+  let validerscname=/^[A-Z][a-z]+(?: [a-z-]+){0,3}$/;
+  let validaternumber = /^(?!0+(?:\.0+)?$)\d{1,5}(?:\.\d{1,2})?$/;
+  let validquntite=/^\d{1,5}$/;
 
-  if (validatertext.test(form.nom.value)) {
+
+  if (validatertname.test(form.nom.value)) {
   } else {
     
     valid = false;
     form.nom.value = "";
     alert("nom invalide");
   }
-  if (validatertext.test(form.nomsientifique.value)) {
+  if (validerscname.test(form.nomsientifique.value)) {
   } else {
     valid = false;
     form.nomsientifique.value = "";
@@ -52,12 +54,7 @@ function validation(form) {
     alert("quantite invalide");
   }
 
-  if (validatertext.test(form.expo.value)) {
-  } else {
-    valid = false;
-    form.expo.value = "";
-    alert("exposition invalide");
-  }
+ 
 return valid;
   
 }
@@ -82,7 +79,7 @@ function ajouter(plantes) {
       image: form.image.value,
     };
     plantes.push(newobject);
-    console.log(plantes);
+     localStorage.setItem("plantes", JSON.stringify(plantes));
     affichagedepalntes(plantes);
     form.reset();
     
@@ -99,6 +96,8 @@ function ajouter(plantes) {
       icon: "success",
     });
   });
+
+  
 }
 
 
