@@ -15,9 +15,19 @@
     />
   </head>
   <body class="flex flex-col md:flex-row" id="home">
+
+    <button id="menue" class="md:hidden fixed top-4 left-4 z-40 w-10 h-10 text-black text-white rounded-md">
+      <i class="fa-solid fa-bars text-black text-2xl"></i>
+
+    </button>
     <aside
-      class="bg-[#2F5D50] w-64 shrink-0 hidden md:flex flex-col items-center gap-30 pt-10"
+    id="sidebar"
+      class="bg-[#2F5D50] w-64 shrink-0 hidden md:flex flex-col items-center gap-30 pt-10 fixed inset-y-0 left-0 z-50 md:static"
     >
+    <button id="closeside" class="md:hidden self-end mr-4 text-white text-2xl">
+      <i class="fa-solid fa-xmark"></i>
+
+    </button>
       <div class="flex gap-5">
         <div
           class="w-10 h-10 bg-yellow-400 flex justify-center items-center rounded-md"
@@ -44,7 +54,7 @@
       class="bg-[#F7F3EA] p-4 md:pl-10 flex-1 min-w-0 flex flex-col gap-30 h-screen overflow-y-auto"
     >
       <section class="flex flex-col gap-10" id="tablue_de_bord">
-        <h1 class="font-bold text-3xl  w-50 h-10 flex justify-center items-center rounded-bl-3xl rounded-tr-3xl">Bienvenue </h1>
+        <h1 class="font-bold text-3xl  w-50 h-10 flex justify-center items-center rounded-bl-3xl rounded-tr-3xl pl-7">Bienvenue </h1>
         <div
           class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 xl:grid-cols-4"  >
 

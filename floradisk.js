@@ -65,3 +65,23 @@ function affichagedepalntes(plantes) {
                    </article>`;
   });
 }
+
+const menue = document.getElementById("menue")
+const sidebar = document.getElementById("sidebar")
+const closeside =document.getElementById("closeside")
+
+menue.addEventListener("click", event=>{
+  sidebar.classList.remove("hidden")
+  sidebar.classList.add("flex")
+})
+
+closeside.addEventListener("click",event=>{
+
+  sidebar.classList.add("hidden")
+  sidebar.classList.remove("flex")
+})
+
+closeMenu.addEventListener("click", () => {
+  sidebar.classList.add("hidden");
+  sidebar.classList.remove("flex");
+});
