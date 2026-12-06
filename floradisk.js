@@ -81,7 +81,7 @@ closeside.addEventListener("click",event=>{
   sidebar.classList.remove("flex")
 })
 
-closeMenu.addEventListener("click", () => {
+closeside.addEventListener("click", () => {
   sidebar.classList.add("hidden");
   sidebar.classList.remove("flex");
 });

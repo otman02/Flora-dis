@@ -57,7 +57,7 @@ input_ville.addEventListener("input",event=>{
 
   .then(resolve=>resolve.json())
   .then(data=>{
-        
+       
     let statu=data.current
   
     const tempertaeur=document.getElementById("temperateur")

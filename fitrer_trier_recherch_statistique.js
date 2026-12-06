@@ -6,7 +6,10 @@ const capital = document.getElementById("capital");
 
 
 function Referencecalcule(plantes) {
-  let somme = plantes.reduce((acc) => acc + 1, 0);
+
+   let plantdequantitysuperiera0 = plantes.filter(plante=>plante.quantity>0);
+
+  let somme = plantdequantitysuperiera0.reduce((acc) => acc + 1, 0);
 
   const referencevalue = document.createElement("h1");
 
@@ -27,7 +30,7 @@ function Referencecalcule(plantes) {
 function quantiteprixcalcule(plantes) {
   let result = plantes.reduce((acc, plante) => acc + plante.quantity, 0);
   const quantitevlaue = document.createElement("h1");
-  console.log(result)
+  
 
   const quantitetext = document.createElement("p");
   quantitetext.classList = "font-bold text-xl text-green-700";
@@ -58,7 +61,7 @@ const filtrerslecter = document.getElementById("filtrer");
 
 function filtrage(plantes) {
   filtrerslecter.addEventListener("change", (event) => {
-    console.log(event.target.value);
+  
 
     let filterinput = event.target.value;
 

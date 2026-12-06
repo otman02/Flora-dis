@@ -28,30 +28,45 @@ function validation(form) {
 
 
   if (validatertname.test(form.nom.value)) {
-  } else {
+    form.nom.classList.remove("bg-red-200")
     
+  } else {
+   
+   
     valid = false;
     form.nom.value = "";
     alert("nom invalide");
+    form.nom.classList.add("bg-red-200")
   }
+
   if (validerscname.test(form.nomsientifique.value)) {
-  } else {
+    form.nomsientifique.classList.remove("bg-red-200")
+  }
+   else {
     valid = false;
     form.nomsientifique.value = "";
     alert("sientifiquename invalide");
+    form.nomsientifique.classList.add("bg-red-200")
   }
+
   if (validaternumber.test(form.prix.value)) {
-  } else {
+    form.prix.classList.remove("bg-red-200")
+  }
+   else {
     valid = false;
     form.prix.value = "";
     alert("prix invalide");
+    form.prix.classList.add("bg-red-200")
   }
 
   if (validquntite.test(form.quantite.value)) {
-  } else {
+    form.quantite.classList.remove("bg-red-200")
+  } 
+  else {
     valid = false;
     form.quantite.value = "";
     alert("quantite invalide");
+    form.quantite.classList.remove("bg-red-200")
   }
 
  
@@ -68,7 +83,7 @@ function ajouter(plantes) {
     }
     let photo;
     if (form.image.value===""){
-      photo="https://images.pexels.com/photos/16997489/pexels-photo-16997489.jpeg?_gl=1*1mno1oz*_ga*NjcxMjE1MTgzLjE3OTQ0MDk1Njg.*_ga_8JE65Q40S6*czE3OTY0MDA2ODMkbzYkZzEkdDE3OTY0MDA5MTckajU5JGwwJGgw"
+      photo="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=600&q=80"
     }
     else{
       photo=form.image.value

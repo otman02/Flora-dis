@@ -26,7 +26,7 @@ function suprimer(Target, plantes) {
     cancelButtonColor: "#d33",
     confirmButtonText: "Yes, delete it!",
   }).then((result) => {
-    console.log(result);
+   
 
     if (!result.isConfirmed) {
       return;
