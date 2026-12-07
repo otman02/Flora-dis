@@ -35,7 +35,7 @@ input_ville.addEventListener("input",event=>{
     
 
 
-    meteo(laltitude,longitude)
+    meteo(laltitudes,longitudes)
   })
     .catch(err=>{
         
@@ -116,5 +116,8 @@ input_ville.addEventListener("input",event=>{
  }
 
 
-  meteo(laltitude,longitude)
+ if (laltitude && longitude){
 
+   meteo(laltitude,longitude)
+
+ }
