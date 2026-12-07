@@ -23,8 +23,7 @@ input_ville.addEventListener("input",event=>{
     let laltitudes=data.results[0].latitude
     let longitudes=data.results[0].longitude
 
-     let laltitude=     JSON.parse(localStorage.getItem("laltitudes"));
-      let longitude=     JSON.parse(localStorage.getItem("longitudes"));
+   
 
     localStorage.setItem("laltitudes", JSON.stringify(laltitudes));
     localStorage.setItem("longitudes", JSON.stringify(longitudes));
