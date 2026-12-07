@@ -66,7 +66,7 @@ input_ville.addEventListener("input",event=>{
     const missage=document.getElementById("missage")
    
 
-      tempertaeur.innerText=`${statu.temperature_2m}°`
+      tempertaeur.innerText=`${statu.temperature_2m}°C`
 
       const icon=document.createElement("i")
       icon.classList="fa-solid fa-wind"

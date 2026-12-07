@@ -4,6 +4,7 @@ function suprimermodifierplanet(plantes) {
   plantes_continer.addEventListener("click", (event) => {
     let Target = event.target;
 
+
     if (Target.closest(".suprimer")) {
       suprimer(Target, plantes);
     } else if (Target.closest(".modifier")) {
